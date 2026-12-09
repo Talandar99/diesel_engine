@@ -1,4 +1,19 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.0
+Date: 2026-12-09
+  Changelog:
+    - THIS VERSION CONTAINS A BREAKING CHANGE. MINE AND PLACE ALL MACHINES
+      THAT USE DIESEL ENGINE.
+    - existing machines get their fuel filter will break
+    - removed the custom pipe cover; the filter proxy now uses the machine's
+      original pipe covers and pipe pictures. 
+  Bugfixes:
+    - fixed duplicated pipe covers when diesel machines were placed
+      which resulted in pipe cover being visible when pipe was connected
+      which resulted in then me making custom covers, 
+      which have been removed this patch.
+      After fixing bug everything is displayed properly but require mining and placing again entities 
+---------------------------------------------------------------------------------------------------
 Version: 1.2.0
 Date: 2026-09-25
   Bugfixes:

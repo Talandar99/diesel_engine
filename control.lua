@@ -41,7 +41,7 @@ script.on_event(defines.events.on_script_trigger_effect, function(event)
 		return
 	end
 
-	local filter_name = engine.name .. "-fluid-filter"
+	local filter_name = engine.name .. "-fuel-filter"
 	if not prototypes.entity[filter_name] then
 		return
 	end
