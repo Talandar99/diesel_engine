@@ -4,8 +4,8 @@ Date: 2026-12-09
   Changelog:
     - THIS VERSION CONTAINS A BREAKING CHANGE. MINE AND PLACE ALL MACHINES
       THAT USE DIESEL ENGINE.
-    - existing machines get their fuel filter will break
-    - removed the custom pipe cover; the filter proxy now uses the machine's
+    - existing machines that get their fuel filter will break
+    - removed the custom pipe cover. Filter proxy now uses the machines
       original pipe covers and pipe pictures. 
   Bugfixes:
     - fixed duplicated pipe covers when diesel machines were placed
