@@ -38,25 +38,12 @@ return function(fluid_properties)
 		height = 1,
 	}
 
-	local function custom_pipecovers()
-		return {
-			north = { layers = { empty_sprite } },
-			east = { layers = { empty_sprite } },
-			west = { layers = { empty_sprite } },
-			south = {
-				layers = {
-					{
-						filename = "__diesel_engine__/graphics/diesel_pipe_cover_S.png",
-						priority = "extra-high",
-						width = 192,
-						height = 192,
-						scale = 0.5,
-						shift = util.by_pixel(0, -32),
-					},
-				},
-			},
-		}
-	end
+	local empty_4way = {
+		north = empty_sprite,
+		east = empty_sprite,
+		west = empty_sprite,
+		south = empty_sprite,
+	}
 
 	local function apply_fluid_filter_mechanic(entity)
 		if not (entity.energy_source and entity.energy_source.type == "fluid" and entity.energy_source.fluid_box) then
@@ -64,6 +51,7 @@ return function(fluid_properties)
 		end
 		local original_pipes = table.deepcopy(entity.energy_source.fluid_box.pipe_connections)
 		local original_pipe_pictures = table.deepcopy(entity.energy_source.fluid_box.pipe_picture)
+		local original_covers = table.deepcopy(entity.energy_source.fluid_box.pipe_covers)
 		local existing_filter = table.deepcopy(entity.energy_source.fluid_box.filter)
 		local existing_filters = table.deepcopy(entity.energy_source.fluid_box.filters)
 
@@ -75,7 +63,7 @@ return function(fluid_properties)
 		}
 		local filter_proxy = {
 			type = "furnace",
-			name = entity.name .. "-fluid-filter",
+			name = entity.name .. "-fuel-filter",
 			icons = entity.icons or { { icon = entity.icon, icon_size = entity.icon_size } },
 			flags = {
 				"placeable-neutral",
@@ -109,7 +97,7 @@ return function(fluid_properties)
 			fluid_boxes = {
 				{
 					production_type = "input",
-					pipe_covers = custom_pipecovers(),
+					pipe_covers = original_covers,
 					volume = 100,
 					pipe_connections = original_pipes,
 					pipe_picture = original_pipe_pictures,
@@ -127,6 +115,9 @@ return function(fluid_properties)
 		}
 
 		data:extend({ filter_proxy })
+
+		entity.energy_source.fluid_box.pipe_picture = empty_4way
+		entity.energy_source.fluid_box.pipe_covers = empty_4way
 
 		entity.created_effect = {
 			type = "direct",
