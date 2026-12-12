@@ -61,6 +61,13 @@ return function(fluid_properties)
 		entity.energy_source.fluid_box.pipe_connections = {
 			{ connection_type = "linked", linked_connection_id = 1 },
 		}
+		local half_width = math.max(math.abs(entity.collision_box[1][1]), math.abs(entity.collision_box[2][1]))
+		local half_height = math.max(math.abs(entity.collision_box[1][2]), math.abs(entity.collision_box[2][2]))
+		if entity.tile_width then
+			half_width = math.min(half_width, entity.tile_width / 2)
+			half_height = math.min(half_height, entity.tile_height / 2)
+		end
+
 		local filter_proxy = {
 			type = "furnace",
 			name = entity.name .. "-fuel-filter",
@@ -75,7 +82,9 @@ return function(fluid_properties)
 			hidden_in_factoriopedia = true,
 			selectable_in_game = false,
 			collision_mask = { layers = {} },
-			collision_box = entity.collision_box,
+			collision_box = { { -half_width, -half_height }, { half_width, half_height } },
+			tile_width = entity.tile_width,
+			tile_height = entity.tile_height,
 			crafting_categories = { "diesel-fuel-fluid-filter-category" },
 			crafting_speed = 1000,
 			source_inventory_size = 0,

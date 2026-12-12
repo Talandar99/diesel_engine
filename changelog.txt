@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.1
+Date: 2026-12-12
+  Bugfixes:
+    - fuel filter proxy now anchors on the machine origin for machines whose
+      collision box is not centered (like offshore pump)
+---------------------------------------------------------------------------------------------------
 Version: 2.0.0
 Date: 2026-12-09
   Changelog:
