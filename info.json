@@ -1,6 +1,6 @@
 {
     "name": "diesel_engine",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "title": "Diesel Engine",
     "author": "Talandar",
     "dependencies": [
@@ -10,7 +10,8 @@
         "(?) PlanetsLib",
         "(?) planet-muluna",
         "! TS_Pelagos_CF",
-        "! TS_Diesel_Cargo_Ships_Fork"
+        "! TS_Diesel_Cargo_Ships_Fork",
+        "! KS_Power_Rebalancing_Reborn"
     ],
     "description": "Internal library responsible for making liquid fuel powered machines work",
     "factorio_version": "2.1"
