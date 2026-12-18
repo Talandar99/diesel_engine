@@ -2,8 +2,8 @@
 Version: 2.0.2
 Date: 2026-12-18
   Changelog:
-    - KS_Power_Rebalancing_Reborn marked as incompatible. Mod hack in fluid into
-      list of fluids allowed in fluid filter. 
+    - KS_Power_Rebalancing_Reborn marked as incompatible. Mod hack fluid into
+      internal list of fluids allowed in fluid filter. 
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.1
 Date: 2026-12-12
