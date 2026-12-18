@@ -8,7 +8,16 @@ return function(fluid_properties)
 		data.raw.recipe["inefficient-electrolysis"].results = { { type = "fluid", name = oxygen_name, amount = 20 } }
 		-------------------------------------------------------------------------------
 		--redefine oxygen to override other icons because I think it looks cool
-		if settings.startup["override-oxygen-with-diesel-engine-icon"].value then
+		-- An existing oxygen only gets the look. A new prototype would drop the other mod's fields: K2's kr-oxygen
+		-- would lose max_temperature = 100, and 248k Redux's 40 degree oxygen would be outside its range.
+		local oxygen = data.raw.fluid[oxygen_name]
+		if settings.startup["override-oxygen-with-diesel-engine-icon"].value and oxygen then
+			oxygen.icons = nil
+			oxygen.icon = "__diesel_engine__/graphics/oxygen.png"
+			oxygen.icon_size = 64
+			oxygen.base_color = { r = 0.28, g = 0.68, b = 0.73 }
+			oxygen.flow_color = { r = 0.40, g = 0.78, b = 0.83 }
+		elseif settings.startup["override-oxygen-with-diesel-engine-icon"].value then
 			data:extend({
 				{
 					type = "fluid",
