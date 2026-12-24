@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.4
+Date: 2026-12-24
+  Bugfixes:
+    - oxygen code that replaces icon should now only replace icon, not all parameters
+  Changelog:
+    - added missing parameters for oxygen in it's first declaration
+    - removed old migration text
+---------------------------------------------------------------------------------------------------
 Version: 2.0.3
 Date: 2026-12-19
   Changelog:
